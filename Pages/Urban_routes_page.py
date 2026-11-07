@@ -31,6 +31,7 @@ class UrbanRoutesPage:
     icecream_counter_value = (By.XPATH, "//div[contains(@class,'r-type-counter')]" "[.//div[contains(@class,'r-counter-label') and normalize-space()='Helado']]" "//div[contains(@class,'counter-value')]")
     request_taxi_now_button = (By.CLASS_NAME, "smart-button-secondary")
     order_progress_details = (By.CSS_SELECTOR, "div.order-body")
+    detail_of_order = (By.CSS_SELECTOR, "div.order.shown")
 
 
 
@@ -124,6 +125,11 @@ class UrbanRoutesPage:
     def click_submit_button(self):
         self.get_submit_button().click()
 
+    def get_phone_number_filled(self):
+        return self.wait.until(
+            EC.visibility_of_element_located(self.phone_number_filled)
+        ).text
+
 # 4 Test Credit Card Field
 
     def get_creditcard_button(self):
@@ -186,7 +192,7 @@ class UrbanRoutesPage:
         ).send_keys(message)
 
     def get_message_field_assert(self):
-        return self.driver.find.element(*self.message_for_driver).get_property('value')
+        return self.driver.find_element(*self.message_for_driver).get_property('value')
 
 #6 Manta y pañuelo
 
@@ -232,3 +238,8 @@ class UrbanRoutesPage:
 
     def get_order_progress_details(self):
         return self.wait.until(EC.presence_of_element_located(self.order_progress_details))
+
+    def get_detail_of_order(self):
+        return self.wait.until(
+            EC.visibility_of_element_located(self.detail_of_order)
+        )

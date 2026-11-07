@@ -44,6 +44,7 @@ class TestUrbanRoutes:
         self.routes_page.click_next_button()
         self.routes_page.set_code_field()
         self.routes_page.click_submit_button()
+        assert self.routes_page.get_phone_number_filled() == data.phone_number
 
     def test_4_add_credit_card(self):
         address_from = data.address_from
@@ -62,6 +63,7 @@ class TestUrbanRoutes:
         self.routes_page.set_credit_card_code_field(data.card_code)
         self.routes_page.click_submit_credit_card_button()
         self.routes_page.click_close_credit_card_button_form()
+        assert self.routes_page.set_payment_method_added_assert() == "Tarjeta"
 
     def test_5_message_driver(self):
        address_from = data.address_from
@@ -81,6 +83,7 @@ class TestUrbanRoutes:
        self.routes_page.click_submit_credit_card_button()
        self.routes_page.click_close_credit_card_button_form()
        self.routes_page.set_message_field(data.message_for_driver)
+       assert self.routes_page.get_message_field_assert() == data.message_for_driver
 
     def test_6_request_blanket(self):
         address_from = data.address_from
@@ -117,8 +120,8 @@ class TestUrbanRoutes:
         self.routes_page.set_credit_card_code_field(data.card_code)
         self.routes_page.click_submit_credit_card_button()
         self.routes_page.click_close_credit_card_button_form()
-        detail_of_order = self.routes_page.get_order_progress_details()
         self.routes_page.click_request_taxi_now_button()
+        detail_of_order = self.routes_page.get_detail_of_order()
         assert detail_of_order.is_displayed()
 
 
